@@ -70,10 +70,19 @@ const MATERIALS = {
   },
 };
 
-const COLORS_FDM = [
+const COLORS_FDM_ALL = [
   { n: "Branco", h: "#F5F5F5" }, { n: "Preto", h: "#1A1A1A" }, { n: "Cinza", h: "#9CA3AF" },
   { n: "Vermelho", h: "#EF4444" }, { n: "Azul", h: "#3B82F6" }, { n: "Verde", h: "#10B981" },
   { n: "Amarelo", h: "#FBBF24" }, { n: "Laranja", h: "#F97316" }, { n: "Rosa", h: "#EC4899" }, { n: "Roxo", h: "#8B5CF6" },
+];
+const COLORS_FDM_BASIC = [
+  { n: "Branco", h: "#F5F5F5" }, { n: "Preto", h: "#1A1A1A" }, { n: "Cinza", h: "#9CA3AF" },
+];
+const MATERIALS_BASIC_COLORS = ["abs", "asa", "nylon"];
+
+const COLORS_SLA = [
+  { n: "Cinza", h: "#9CA3AF" }, { n: "Preto", h: "#1A1A1A" }, { n: "Branco", h: "#F5F5F5" },
+  { n: "Transparente", h: "linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 50%, #BFDBFE 100%)" },
 ];
 
 function calcPrice(vol, tech, mat, qual, infill, qty = 1) {
@@ -526,7 +535,7 @@ function OrderPage() {
   const [mat, setMat] = useState("pla");
   const [qual, setQual] = useState("standard");
   const [inf, setInf] = useState(20);
-  const [color, setColor] = useState(COLORS_FDM[0]);
+  const [color, setColor] = useState(COLORS_FDM_ALL[0]);
   const [qty, setQty] = useState(1);
   const [notes, setNotes] = useState("");
   const [step, setStep] = useState(1);
@@ -536,9 +545,15 @@ function OrderPage() {
   const pr = fd ? calcPrice(fd.vol, tech, mat, qual, inf, qty) : null;
 
   useEffect(() => {
-    if (tech === "fdm") { setMat("pla"); setQual("standard"); setInf(20); }
-    else { setMat("standard"); setQual("standard"); setInf("standard"); }
+    if (tech === "fdm") { setMat("pla"); setQual("standard"); setInf(20); setColor(COLORS_FDM_ALL[0]); }
+    else { setMat("standard"); setQual("standard"); setInf("standard"); setColor(COLORS_SLA[0]); }
   }, [tech]);
+
+  useEffect(() => {
+    if (tech === "fdm" && MATERIALS_BASIC_COLORS.includes(mat)) {
+      if (!COLORS_FDM_BASIC.find(c => c.n === color.n)) setColor(COLORS_FDM_BASIC[0]);
+    }
+  }, [mat, tech, color.n]);
 
   const onFile = useCallback(f => {
     if (!f) return;
@@ -631,7 +646,7 @@ function OrderPage() {
                   <div style={{ width: 10, height: 10, borderRadius: 5, background: m.color, marginBottom: 4 }} />
                   <div style={{ fontWeight: 600, fontSize: 13 }}>{m.name}</div>
                   <div style={{ fontSize: 11, color: T.textMuted, marginTop: 2 }}>{m.desc.split(",")[0]}</div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: m.color, marginTop: 6 }}>€{m.pricePerKg}/kg</div>
+                  {/* price hidden from client */}
                 </div>
               ))}
             </div>
@@ -659,18 +674,21 @@ function OrderPage() {
               ))}
             </div>
           </Card>
-          {/* Color (FDM) */}
-          {tech === "fdm" && (
-            <Card style={{ padding: 18 }}>
-              <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Cor — {color.n}</div>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {COLORS_FDM.map(c => (
-                  <div key={c.n} onClick={() => setColor(c)} title={c.n}
-                    style={{ width: 34, height: 34, borderRadius: 10, background: c.h, cursor: "pointer", border: `3px solid ${color.n === c.n ? T.primary : "#E5E7EB"}`, boxShadow: color.n === c.n ? `0 0 0 2px ${T.primary}40` : "none", transition: "all 0.2s" }} />
-                ))}
-              </div>
-            </Card>
-          )}
+          {/* Color */}
+          {(() => {
+            const colorOptions = tech === "sla" ? COLORS_SLA : MATERIALS_BASIC_COLORS.includes(mat) ? COLORS_FDM_BASIC : COLORS_FDM_ALL;
+            return (
+              <Card style={{ padding: 18 }}>
+                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Cor — {color.n}</div>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {colorOptions.map(c => (
+                    <div key={c.n} onClick={() => setColor(c)} title={c.n}
+                      style={{ width: 34, height: 34, borderRadius: 10, background: c.h, cursor: "pointer", border: `3px solid ${color.n === c.n ? T.primary : "#E5E7EB"}`, boxShadow: color.n === c.n ? `0 0 0 2px ${T.primary}40` : "none", transition: "all 0.2s" }} />
+                  ))}
+                </div>
+              </Card>
+            );
+          })()}
           {/* Qty + Notes */}
           <Card style={{ padding: 18 }}>
             <div style={{ display: "flex", gap: 20 }}>
