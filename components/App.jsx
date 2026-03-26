@@ -135,7 +135,7 @@ function STLViewer({ stlBuffer, color = "#6C63FF", height = 300 }) {
   useEffect(() => {
     if (window.THREE) { setThreeLoaded(true); return; }
     const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+    script.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.170.0/three.min.js";
     script.onload = () => setThreeLoaded(true);
     script.onerror = () => setViewerError(true);
     document.head.appendChild(script);
@@ -361,7 +361,7 @@ const STATUS_MAP = {
    BASE COMPONENTS
    ================================================================ */
 const Badge = ({ children, color, bg, size = "sm" }) => (
-  <span style={{ background: bg || `${color}20`, color, padding: size === "sm" ? "3px 12px" : "5px 16px", borderRadius: 20, fontSize: size === "sm" ? 12 : 13, fontScale: 600, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4 }}>{children}</span>
+  <span style={{ background: bg || `${color}20`, color, padding: size === "sm" ? "3px 12px" : "5px 16px", borderRadius: 20, fontSize: size === "sm" ? 12 : 13, fontWeight: 600, whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 4 }}>{children}</span>
 );
 
 const Card = ({ children, style, onClick, hover, ...p }) => {
@@ -389,7 +389,7 @@ const Btn = ({ children, v = "primary", sz = "md", style, disabled, ...p }) => {
   const sizes = { sm: "7px 16px", md: "11px 24px", lg: "15px 32px" };
   return (
     <button onMouseEnter={() => setH(true)} onMouseLeave={() => setH(false)} disabled={disabled}
-      style={{ background: disabled ? "#E5E7EB" : h ? s.hb : s.bg, color: disabled ? "#9CA3AF" : s.c, border: v === "white" ? "1px solid #E5E7EB" : "none", borderRadius: 12, padding: sizes[sz], fontSize: sz === "sm" ? 13 : 14, fontScale: 600, cursor: disabled ? "not-allowed" : "pointer", transition: "all 0.2s", display: "inline-flex", alignItems: "center", gap: 8, ...style }} {...p}>
+      style={{ background: disabled ? "#E5E7EB" : h ? s.hb : s.bg, color: disabled ? "#9CA3AF" : s.c, border: v === "white" ? "1px solid #E5E7EB" : "none", borderRadius: 12, padding: sizes[sz], fontSize: sz === "sm" ? 13 : 14, fontWeight: 600, cursor: disabled ? "not-allowed" : "pointer", transition: "all 0.2s", display: "inline-flex", alignItems: "center", gap: 8, ...style }} {...p}>
       {children}
     </button>
   );
@@ -406,7 +406,7 @@ const Stat = ({ label, value, sub, icon: Icon, color, trend }) => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
       <div>
         <div style={{ fontSize: 13, color: T.textMuted, marginBottom: 4 }}>{label}</div>
-        <div style={{ fontSize: 26, fontScale: 800, color: T.text }}>{value}</div>
+        <div style={{ fontSize: 26, fontWeight: 800, color: T.text }}>{value}</div>
         {sub && <div style={{ fontSize: 12, color: trend === "up" ? T.success : T.textMuted, marginTop: 4 }}>{trend === "up" ? "↑ " : ""}{sub}</div>}
       </div>
       <div style={{ width: 44, height: 44, borderRadius: 12, background: `${color}15`, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -424,8 +424,8 @@ const Section = ({ children, bg, style }) => (
 
 const SectionTitle = ({ badge, title, sub }) => (
   <div style={{ textAlign: "center", marginBottom: 48 }}>
-    {badge && <div style={{ display: "inline-block", padding: "4px 16px", borderRadius: 20, background: `${T.primary}12`, color: T.primary, fontSize: 13, fontScale: 700, marginBottom: 12, letterSpacing: 0.5 }}>{badge}</div>}
-    <h2 style={{ fontSize: 34, fontScale: 800, color: T.text, margin: "0 0 12px", lineHeight: 1.2 }}>{title}</h2>
+    {badge && <div style={{ display: "inline-block", padding: "4px 16px", borderRadius: 20, background: `${T.primary}12`, color: T.primary, fontSize: 13, fontWeight: 700, marginBottom: 12, letterSpacing: 0.5 }}>{badge}</div>}
+    <h2 style={{ fontSize: 34, fontWeight: 800, color: T.text, margin: "0 0 12px", lineHeight: 1.2 }}>{title}</h2>
     {sub && <p style={{ color: T.textMuted, fontSize: 16, maxWidth: 600, margin: "0 auto", lineHeight: 1.6 }}>{sub}</p>}
   </div>
 );
@@ -508,9 +508,9 @@ function LandingPage({ onNavigate }) {
             <div>
               <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 24, background: "rgba(108,99,255,0.15)", border: "1px solid rgba(108,99,255,0.3)", marginBottom: 24 }}>
                 <div style={{ width: 6, height: 6, borderRadius: 3, background: "#10B981" }} />
-                <span style={{ color: "#A5B4FC", fontSize: 13, fontScale: 600 }}>Farm Operacional — Pronta para a sua encomenda</span>
+                <span style={{ color: "#A5B4FC", fontSize: 13, fontWeight: 600 }}>Farm Operacional — Pronta para a sua encomenda</span>
               </div>
-              <h1 style={{ fontSize: 52, fontScale: 900, color: "#fff", lineHeight: 1.1, margin: "0 0 20px", letterSpacing: -1 }}>
+              <h1 style={{ fontSize: 52, fontWeight: 900, color: "#fff", lineHeight: 1.1, margin: "0 0 20px", letterSpacing: -1 }}>
                 Dê vida às suas<br />
                 <span style={{ background: "linear-gradient(135deg, #818CF8, #A78BFA, #C084FC)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>ideias em 3D</span>
               </h1>
@@ -554,8 +554,8 @@ function LandingPage({ onNavigate }) {
           <div style={{ display: "flex", gap: 1, marginTop: 60, background: "rgba(255,255,255,0.05)", borderRadius: 20, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)" }}>
             {stats.map((s, i) => (
               <div key={i} style={{ flex: 1, padding: "28px 24px", textAlign: "center", borderLeft: i > 0 ? "1px solid rgba(255,255,255,0.08)" : "none" }}>
-                <div style={{ fontSize: 32, fontScale: 800, color: "#fff", marginBottom: 4 }}>{s.value}</div>
-                <div style={{ fontSize: 13, color: "#64748B", fontScale: 500 }}>{s.label}</div>
+                <div style={{ fontSize: 32, fontWeight: 800, color: "#fff", marginBottom: 4 }}>{s.value}</div>
+                <div style={{ fontSize: 13, color: "#64748B", fontWeight: 500 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -571,7 +571,7 @@ function LandingPage({ onNavigate }) {
               <div style={{ width: 52, height: 52, borderRadius: 14, background: `${s.color}12`, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, transition: "all 0.3s", transform: hoveredService === i ? "scale(1.1)" : "none" }}>
                 <s.icon size={26} color={s.color} />
               </div>
-              <h3 style={{ fontSize: 18, fontScale: 700, color: T.text, margin: "0 0 8px" }}>{s.title}</h3>
+              <h3 style={{ fontSize: 18, fontWeight: 700, color: T.text, margin: "0 0 8px" }}>{s.title}</h3>
               <p style={{ fontSize: 14, color: T.textMuted, lineHeight: 1.6, margin: 0 }}>{s.desc}</p>
             </Card>
           ))}
@@ -587,7 +587,7 @@ function LandingPage({ onNavigate }) {
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                 <span style={{ fontSize: 36 }}>{tech.icon}</span>
                 <div>
-                  <h3 style={{ fontSize: 22, fontScale: 800, margin: 0, color: T.text }}>{tech.label}</h3>
+                  <h3 style={{ fontSize: 22, fontWeight: 800, margin: 0, color: T.text }}>{tech.label}</h3>
                   <p style={{ margin: "4px 0 0", fontSize: 14, color: T.textMuted }}>{key === "fdm" ? "Filamento fundido camada a camada — versátil e económico" : "Fotopolimerização por UV — máximo detalhe e acabamento"}</p>
                 </div>
               </div>
@@ -597,13 +597,13 @@ function LandingPage({ onNavigate }) {
                   : ["Joalharia", "Miniaturas", "Dental", "Ótica", "Moldes"].map(t => <Badge key={t} color="#8B5CF6">{t}</Badge>)
                 }
               </div>
-              <div style={{ fontSize: 14, fontScale: 700, color: T.text, marginBottom: 10 }}>Materiais disponíveis:</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: T.text, marginBottom: 10 }}>Materiais disponíveis:</div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                 {Object.values(tech.materials).map(m => (
                   <div key={m.name} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 10, background: "#F8FAFC" }}>
                     <div style={{ width: 10, height: 10, borderRadius: 5, background: m.color, flexShrink: 0 }} />
                     <div>
-                      <div style={{ fontSize: 13, fontScale: 600, color: T.text }}>{m.name}</div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: T.text }}>{m.name}</div>
                       <div style={{ fontSize: 11, color: T.textMuted }}>{m.desc.split(",")[0]}</div>
                     </div>
                   </div>
@@ -627,9 +627,9 @@ function LandingPage({ onNavigate }) {
             <div key={i} style={{ textAlign: "center" }}>
               <div style={{ width: 72, height: 72, borderRadius: 20, background: T.primary, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", position: "relative" }}>
                 <p.icon size={30} color="#fff" />
-                <div style={{ position: "absolute", top: -8, right: -8, width: 28, height: 28, borderRadius: 14, background: T.dark, color: "#fff", fontSize: 12, fontScale: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{p.step}</div>
+                <div style={{ position: "absolute", top: -8, right: -8, width: 28, height: 28, borderRadius: 14, background: T.dark, color: "#fff", fontSize: 12, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{p.step}</div>
               </div>
-              <h3 style={{ fontSize: 17, fontScale: 700, margin: "0 0 8px", color: T.text }}>{p.title}</h3>
+              <h3 style={{ fontSize: 17, fontWeight: 700, margin: "0 0 8px", color: T.text }}>{p.title}</h3>
               <p style={{ fontSize: 14, color: T.textMuted, lineHeight: 1.6, margin: 0 }}>{p.desc}</p>
             </div>
           ))}
@@ -658,7 +658,7 @@ function LandingPage({ onNavigate }) {
                 <b.icon size={22} color={T.primary} />
               </div>
               <div>
-                <div style={{ fontScale: 700, fontSize: 15, color: T.text, marginBottom: 4 }}>{b.title}</div>
+                <div style={{ fontWeight: 700, fontSize: 15, color: T.text, marginBottom: 4 }}>{b.title}</div>
                 <div style={{ fontSize: 13, color: T.textMuted, lineHeight: 1.5 }}>{b.desc}</div>
               </div>
             </div>
@@ -677,9 +677,9 @@ function LandingPage({ onNavigate }) {
               </div>
               <p style={{ fontSize: 15, color: T.text, lineHeight: 1.7, margin: "0 0 20px", fontStyle: "italic" }}>"{t.text}"</p>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 20, background: `${T.primary}15`, display: "flex", alignItems: "center", justifyContent: "center", fontScale: 700, color: T.primary, fontSize: 16 }}>{t.name[0]}</div>
+                <div style={{ width: 40, height: 40, borderRadius: 20, background: `${T.primary}15`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, color: T.primary, fontSize: 16 }}>{t.name[0]}</div>
                 <div>
-                  <div style={{ fontScale: 600, fontSize: 14, color: T.text }}>{t.name}</div>
+                  <div style={{ fontWeight: 600, fontSize: 14, color: T.text }}>{t.name}</div>
                   <div style={{ fontSize: 12, color: T.textMuted }}>{t.role}</div>
                 </div>
               </div>
@@ -696,7 +696,7 @@ function LandingPage({ onNavigate }) {
             <div key={i} onClick={() => setOpenFaq(openFaq === i ? null : i)}
               style={{ borderBottom: `1px solid ${T.border}`, cursor: "pointer", padding: "18px 0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div style={{ fontScale: 600, fontSize: 15, color: T.text }}>{f.q}</div>
+                <div style={{ fontWeight: 600, fontSize: 15, color: T.text }}>{f.q}</div>
                 {openFaq === i ? <ChevronUp size={18} color={T.textMuted} /> : <ChevronDown size={18} color={T.textMuted} />}
               </div>
               {openFaq === i && <p style={{ fontSize: 14, color: T.textMuted, lineHeight: 1.7, margin: "12px 0 0" }}>{f.a}</p>}
@@ -707,7 +707,7 @@ function LandingPage({ onNavigate }) {
 
       {/* ─── CTA ─── */}
       <section style={{ background: `linear-gradient(135deg, ${T.dark}, #1E1B4B)`, padding: "80px 24px", textAlign: "center" }}>
-        <h2 style={{ fontSize: 36, fontScale: 800, color: "#fff", margin: "0 0 12px" }}>Pronto para imprimir?</h2>
+        <h2 style={{ fontSize: 36, fontWeight: 800, color: "#fff", margin: "0 0 12px" }}>Pronto para imprimir?</h2>
         <p style={{ color: "#94A3B8", fontSize: 17, marginBottom: 32 }}>Faça upload do seu ficheiro e receba o orçamento em segundos.</p>
         <Btn v="accent" sz="lg" onClick={() => onNavigate("order")} style={{ fontSize: 16, padding: "16px 40px" }}>
           <Upload size={20} /> Começar Agora — É Grátis
@@ -720,20 +720,20 @@ function LandingPage({ onNavigate }) {
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
               <div style={{ width: 36, height: 36, borderRadius: 10, background: T.primary, display: "flex", alignItems: "center", justifyContent: "center" }}><Layers size={20} color="#fff" /></div>
-              <span style={{ fontScale: 800, fontSize: 18, color: "#fff" }}>Print3D Farm</span>
+              <span style={{ fontWeight: 800, fontSize: 18, color: "#fff" }}>Print3D Farm</span>
             </div>
             <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>Serviço profissional de impressão 3D em Portugal. FDM e SLA com orçamento automático e entrega rápida.</p>
           </div>
           <div>
-            <div style={{ fontScale: 700, color: "#fff", fontSize: 14, marginBottom: 12 }}>Serviços</div>
+            <div style={{ fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 12 }}>Serviços</div>
             {["Prototipagem", "Produção Série", "SLA Alta Definição", "Pós-Processamento"].map(s => <div key={s} style={{ fontSize: 13, marginBottom: 8, cursor: "pointer" }}>{s}</div>)}
           </div>
           <div>
-            <div style={{ fontScale: 700, color: "#fff", fontSize: 14, marginBottom: 12 }}>Suporte</div>
+            <div style={{ fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 12 }}>Suporte</div>
             {["FAQ", "Guia de Materiais", "Design Guidelines", "Contacto"].map(s => <div key={s} style={{ fontSize: 13, marginBottom: 8, cursor: "pointer" }}>{s}</div>)}
           </div>
           <div>
-            <div style={{ fontScale: 700, color: "#fff", fontSize: 14, marginBottom: 12 }}>Contacto</div>
+            <div style={{ fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 12 }}>Contacto</div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, marginBottom: 8 }}><Mail size={14} /> info@print3dfarm.pt</div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, marginBottom: 8 }}><Phone size={14} /> +351 912 345 678</div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}><MapPin size={14} /> Lisboa, Portugal</div>
@@ -806,7 +806,7 @@ function OrderPage() {
     <div style={{ maxWidth: 660, margin: "0 auto", padding: "50px 20px" }}>
       <div style={{ textAlign: "center", marginBottom: 40 }}>
         <Badge color={T.primary} size="md">PASSO 1 DE 3</Badge>
-        <h2 style={{ fontSize: 30, fontScale: 800, margin: "16px 0 8px", color: T.text }}>Faça upload do seu modelo 3D</h2>
+        <h2 style={{ fontSize: 30, fontWeight: 800, margin: "16px 0 8px", color: T.text }}>Faça upload do seu modelo 3D</h2>
         <p style={{ color: T.textMuted, fontSize: 15 }}>Suportamos STL, 3MF e OBJ até 100MB</p>
       </div>
       <div onDragOver={e => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
@@ -817,7 +817,7 @@ function OrderPage() {
         <div style={{ width: 72, height: 72, borderRadius: 20, background: `${T.primary}12`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px" }}>
           <Upload size={32} color={T.primary} />
         </div>
-        <div style={{ fontSize: 18, fontScale: 700, color: T.text }}>Arraste o ficheiro aqui</div>
+        <div style={{ fontSize: 18, fontWeight: 700, color: T.text }}>Arraste o ficheiro aqui</div>
         <div style={{ fontSize: 14, color: T.textMuted, margin: "8px 0 20px" }}>ou clique para selecionar</div>
         <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
           <Badge color={T.primary}>.STL</Badge><Badge color={T.primary}>.3MF</Badge><Badge color={T.primary}>.OBJ</Badge>
@@ -827,7 +827,7 @@ function OrderPage() {
         <div style={{ textAlign: "center", marginTop: 24 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 20px", background: `${T.primary}08`, borderRadius: 12 }}>
             <RefreshCw size={16} color={T.primary} style={{ animation: "spin 1s linear infinite" }} />
-            <span style={{ color: T.primary, fontScale: 600, fontSize: 14 }}>A analisar modelo...</span>
+            <span style={{ color: T.primary, fontWeight: 600, fontSize: 14 }}>A analisar modelo...</span>
           </div>
         </div>
       )}
@@ -839,7 +839,7 @@ function OrderPage() {
     <div style={{ maxWidth: 1020, margin: "0 auto", padding: "30px 20px" }}>
       <div style={{ textAlign: "center", marginBottom: 28 }}>
         <Badge color={T.primary} size="md">PASSO 2 DE 3</Badge>
-        <h2 style={{ fontSize: 26, fontScale: 800, margin: "14px 0 0", color: T.text }}>Configure a sua impressão</h2>
+        <h2 style={{ fontSize: 26, fontWeight: 800, margin: "14px 0 0", color: T.text }}>Configure a sua impressão</h2>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: 24, alignItems: "start" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -848,7 +848,7 @@ function OrderPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <div style={{ width: 50, height: 50, borderRadius: 14, background: `${T.primary}10`, display: "flex", alignItems: "center", justifyContent: "center" }}><Box size={24} color={T.primary} /></div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontScale: 700, fontSize: 15, color: T.text }}>{file?.name}</div>
+                <div style={{ fontWeight: 700, fontSize: 15, color: T.text }}>{file?.name}</div>
                 <div style={{ fontSize: 13, color: T.textMuted, marginTop: 2 }}>{fd.dim.x} × {fd.dim.y} × {fd.dim.z} cm · {fd.vol} cm³ · {fd.tri.toLocaleString()} tri</div>
               </div>
               <Btn v="ghost" sz="sm" onClick={() => { setStep(1); setFile(null); setFd(null); setStlBuf(null); }}><RotateCw size={15} /></Btn>
@@ -873,31 +873,31 @@ function OrderPage() {
                   border: `1px solid ${w.level === "error" ? "#FECACA" : w.level === "warn" ? "#FDE68A" : "#BFDBFE"}`,
                 }}>
                   <AlertTriangle size={16} color={w.level === "error" ? T.danger : w.level === "warn" ? T.warning : "#3B82F6"} />
-                  <span style={{ fontSize: 13, fontScale: 500, color: w.level === "error" ? "#991B1B" : w.level === "warn" ? "#92400E" : "#1E40AF" }}>{w.msg}</span>
+                  <span style={{ fontSize: 13, fontWeight: 500, color: w.level === "error" ? "#991B1B" : w.level === "warn" ? "#92400E" : "#1E40AF" }}>{w.msg}</span>
                 </div>
               ))}
             </div>
           )}
           {/* Tech */}
           <Card style={{ padding: 18 }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 12 }}>Tecnologia</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Tecnologia</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               {Object.entries(MATERIALS).map(([k, v]) => (
                 <div key={k} onClick={() => setTech(k)} style={{ padding: 16, borderRadius: 14, cursor: "pointer", border: `2px solid ${tech === k ? T.primary : T.border}`, background: tech === k ? `${T.primary}06` : "#fff", transition: "all 0.2s" }}>
                   <span style={{ fontSize: 22 }}>{v.icon}</span>
-                  <div style={{ fontScale: 700, fontSize: 15, marginTop: 4 }}>{v.label}</div>
+                  <div style={{ fontWeight: 700, fontSize: 15, marginTop: 4 }}>{v.label}</div>
                 </div>
               ))}
             </div>
           </Card>
           {/* Material */}
           <Card style={{ padding: 18 }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 12 }}>Material</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Material</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
               {Object.entries(td.materials).map(([k, m]) => (
                 <div key={k} onClick={() => setMat(k)} style={{ padding: 12, borderRadius: 12, cursor: "pointer", border: `2px solid ${mat === k ? m.color : T.border}`, background: mat === k ? `${m.color}08` : "#fff", transition: "all 0.2s" }}>
                   <div style={{ width: 10, height: 10, borderRadius: 5, background: m.color, marginBottom: 4 }} />
-                  <div style={{ fontScale: 600, fontSize: 13 }}>{m.name}</div>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>{m.name}</div>
                   <div style={{ fontSize: 11, color: T.textMuted, marginTop: 2 }}>{m.desc.split(",")[0]}</div>
                   {/* price hidden from client */}
                 </div>
@@ -906,11 +906,11 @@ function OrderPage() {
           </Card>
           {/* Quality */}
           <Card style={{ padding: 18 }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 12 }}>Qualidade</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Qualidade</div>
             <div style={{ display: "flex", gap: 8 }}>
               {Object.entries(td.qualities).map(([k, q]) => (
                 <div key={k} onClick={() => setQual(k)} style={{ flex: 1, padding: 14, borderRadius: 12, cursor: "pointer", textAlign: "center", border: `2px solid ${qual === k ? T.primary : T.border}`, background: qual === k ? `${T.primary}06` : "#fff" }}>
-                  <div style={{ fontScale: 600, fontSize: 13 }}>{q.name}</div>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>{q.name}</div>
                   <div style={{ fontSize: 11, color: T.textMuted, marginTop: 2 }}>{q.layer}mm</div>
                 </div>
               ))}
@@ -918,11 +918,11 @@ function OrderPage() {
           </Card>
           {/* Infill */}
           <Card style={{ padding: 18 }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 12 }}>{tech === "sla" ? "Estrutura" : "Infill"}</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>{tech === "sla" ? "Estrutura" : "Infill"}</div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {Object.entries(td.infills).map(([k, v]) => (
                 <div key={k} onClick={() => setInf(k)} style={{ flex: 1, minWidth: 90, padding: 12, borderRadius: 12, cursor: "pointer", textAlign: "center", border: `2px solid ${String(inf) === String(k) ? T.primary : T.border}`, background: String(inf) === String(k) ? `${T.primary}06` : "#fff" }}>
-                  <div style={{ fontScale: 600, fontSize: 12 }}>{v.name}</div>
+                  <div style={{ fontWeight: 600, fontSize: 12 }}>{v.name}</div>
                 </div>
               ))}
             </div>
@@ -932,7 +932,7 @@ function OrderPage() {
             const colorOptions = tech === "sla" ? COLORS_SLA : MATERIALS_BASIC_COLORS.includes(mat) ? COLORS_FDM_BASIC : COLORS_FDM_ALL;
             return (
               <Card style={{ padding: 18 }}>
-                <div style={{ fontScale: 700, fontSize: 14, marginBottom: 12 }}>Cor — {color.n}</div>
+                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Cor — {color.n}</div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {colorOptions.map(c => (
                     <div key={c.n} onClick={() => setColor(c)} title={c.n}
@@ -944,7 +944,7 @@ function OrderPage() {
           })()}
           {/* Finishing */}
           <Card style={{ padding: 18 }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
               <Sparkles size={16} color={T.primary} /> Acabamento
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
@@ -956,7 +956,7 @@ function OrderPage() {
                 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                     <span style={{ fontSize: 18 }}>{f.icon}</span>
-                    <div style={{ fontScale: 600, fontSize: 13 }}>{f.name}</div>
+                    <div style={{ fontWeight: 600, fontSize: 13 }}>{f.name}</div>
                   </div>
                   <div style={{ fontSize: 11, color: T.textMuted, marginBottom: 6 }}>{f.desc}</div>
                   {f.mult > 1 && <Badge color={T.warning} style={{ fontSize: 10 }}>+{Math.round((f.mult - 1) * 100)}%</Badge>}
@@ -968,16 +968,16 @@ function OrderPage() {
           <Card style={{ padding: 18 }}>
             <div style={{ display: "flex", gap: 20 }}>
               <div>
-                <div style={{ fontScale: 700, fontSize: 14, marginBottom: 10 }}>Quantidade</div>
+                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 10 }}>Quantidade</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <Btn v="secondary" sz="sm" onClick={() => setQty(Math.max(1, qty - 1))}>−</Btn>
-                  <span style={{ fontSize: 22, fontScale: 800, minWidth: 40, textAlign: "center" }}>{qty}</span>
+                  <span style={{ fontSize: 22, fontWeight: 800, minWidth: 40, textAlign: "center" }}>{qty}</span>
                   <Btn v="secondary" sz="sm" onClick={() => setQty(qty + 1)}>+</Btn>
                 </div>
                 {pr?.disc > 0 && <Badge color={T.success} style={{ marginTop: 8 }}>-{pr.disc}% quantidade</Badge>}
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontScale: 700, fontSize: 14, marginBottom: 10 }}>Notas (opcional)</div>
+                <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 10 }}>Notas (opcional)</div>
                 <textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ex: sem suportes visíveis, acabamento mate..."
                   style={{ width: "100%", padding: 12, borderRadius: 12, border: `1px solid ${T.border}`, fontSize: 13, resize: "vertical", minHeight: 50, fontFamily: "inherit", boxSizing: "border-box" }} />
               </div>
@@ -988,13 +988,13 @@ function OrderPage() {
         {/* Price Panel */}
         <div style={{ position: "sticky", top: 80 }}>
           <Card style={{ padding: 24, border: `2px solid ${T.primary}20` }}>
-            <div style={{ fontScale: 800, fontSize: 17, marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ fontWeight: 800, fontSize: 17, marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
               <DollarSign size={18} color={T.primary} /> Orçamento Instantâneo
             </div>
             {pr ? (<>
               <div style={{ background: `${T.primary}08`, borderRadius: 14, padding: 24, textAlign: "center", marginBottom: 18 }}>
-                <div style={{ fontSize: 12, color: T.primary, fontScale: 700, marginBottom: 4 }}>PREÇO {qty > 1 ? `(${qty} unidades)` : ""}</div>
-                <div style={{ fontSize: 38, fontScale: 900, color: T.text }}>€{pr.total}</div>
+                <div style={{ fontSize: 12, color: T.primary, fontWeight: 700, marginBottom: 4 }}>PREÇO {qty > 1 ? `(${qty} unidades)` : ""}</div>
+                <div style={{ fontSize: 38, fontWeight: 900, color: T.text }}>€{pr.total}</div>
                 {qty > 1 && <div style={{ fontSize: 14, color: T.textMuted, marginTop: 4 }}>€{pr.unit} / unidade</div>}
                 {finishMult > 1 && <div style={{ fontSize: 12, color: T.warning, marginTop: 4 }}>Inclui acabamento (+{Math.round((finishMult - 1) * 100)}%)</div>}
                 <div style={{ fontSize: 12, color: T.textMuted, marginTop: 4 }}>IVA não incluído</div>
@@ -1002,19 +1002,19 @@ function OrderPage() {
               {pr.disc > 0 && (
                 <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 10, background: "#D1FAE520", marginBottom: 14 }}>
                   <CheckCircle2 size={16} color={T.success} />
-                  <span style={{ fontSize: 13, color: T.success, fontScale: 600 }}>Desconto de {pr.disc}% aplicado</span>
+                  <span style={{ fontSize: 13, color: T.success, fontWeight: 600 }}>Desconto de {pr.disc}% aplicado</span>
                 </div>
               )}
               {/* Specs */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 14 }}>
                 <div style={{ padding: "10px 12px", borderRadius: 10, background: "#F8FAFC", textAlign: "center" }}>
                   <Scale size={14} color={T.textMuted} style={{ marginBottom: 2 }} />
-                  <div style={{ fontSize: 15, fontScale: 700, color: T.text }}>{prRaw?.mass || 0}g</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{prRaw?.mass || 0}g</div>
                   <div style={{ fontSize: 11, color: T.textMuted }}>Peso est.</div>
                 </div>
                 <div style={{ padding: "10px 12px", borderRadius: 10, background: "#F8FAFC", textAlign: "center" }}>
                   <Timer size={14} color={T.textMuted} style={{ marginBottom: 2 }} />
-                  <div style={{ fontSize: 15, fontScale: 700, color: T.text }}>{prRaw?.timeStr || "—"}</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{prRaw?.timeStr || "—"}</div>
                   <div style={{ fontSize: 11, color: T.textMuted }}>Tempo impr.</div>
                 </div>
               </div>
@@ -1022,14 +1022,14 @@ function OrderPage() {
                 <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 12, background: "#F8FAFC" }}>
                   <Truck size={16} color={T.primary} />
                   <div>
-                    <div style={{ fontScale: 600, fontSize: 13, color: T.text }}>Entrega estimada</div>
+                    <div style={{ fontWeight: 600, fontSize: 13, color: T.text }}>Entrega estimada</div>
                     <div style={{ fontSize: 12, color: T.textMuted }}>Standard: 3-5 dias · Expresso: 24-48h</div>
                   </div>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 12, background: "#F8FAFC" }}>
                   <Shield size={16} color={T.success} />
                   <div>
-                    <div style={{ fontScale: 600, fontSize: 13, color: T.text }}>Garantia de qualidade</div>
+                    <div style={{ fontWeight: 600, fontSize: 13, color: T.text }}>Garantia de qualidade</div>
                     <div style={{ fontSize: 12, color: T.textMuted }}>Reimpressão gratuita se não conforme</div>
                   </div>
                 </div>
@@ -1045,59 +1045,141 @@ function OrderPage() {
   );
 
   /* Step 3 – Checkout */
-  if (step === 3) return <CheckoutPage pr={pr} file={file} onBack={() => setStep(2)} onReset={() => { setStep(1); setFile(null); setFd(null); setQty(1); }} />;
+  if (step === 3) return <CheckoutPage pr={pr} file={file} orderDetails={{ file: file?.name, tech, material: mat, quality: qual, finish, qty }} onBack={() => setStep(2)} onReset={() => { setStep(1); setFile(null); setFd(null); setStlBuf(null); setQty(1); }} />;
 }
 
-function CheckoutPage({ pr, file, onBack, onReset }) {
+function CheckoutPage({ pr, file, orderDetails, onBack, onReset }) {
   const [name, setName] = useState(""); const [email, setEmail] = useState("");
   const [phone, setPhone] = useState(""); const [addr, setAddr] = useState("");
   const [nif, setNif] = useState("");
   const [del, setDel] = useState("standard");
   const [payMethod, setPayMethod] = useState("card");
-  const [cardNum, setCardNum] = useState(""); const [cardExp, setCardExp] = useState(""); const [cardCvc, setCardCvc] = useState("");
   const [mbwayPhone, setMbwayPhone] = useState("");
   const [done, setDone] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const [payError, setPayError] = useState(null);
+  const [orderId, setOrderId] = useState("");
+  const [mbRef, setMbRef] = useState(null);
+  const [stripeReady, setStripeReady] = useState(false);
+  const [stripeInstance, setStripeInstance] = useState(null);
+  const [cardElement, setCardElement] = useState(null);
+  const cardMountRef = useRef(null);
 
   const totalPrice = (pr?.total || 0) + (del === "express" ? 8 : 3.5);
 
-  const handlePay = () => {
+  // Load Stripe.js
+  useEffect(() => {
+    const key = typeof window !== "undefined" ? process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY : null;
+    if (!key) return;
+    import("@stripe/stripe-js").then(({ loadStripe }) => {
+      loadStripe(key).then(s => { if (s) { setStripeInstance(s); setStripeReady(true); } });
+    });
+  }, []);
+
+  // Mount Stripe Card Element
+  useEffect(() => {
+    if (!stripeReady || !stripeInstance || payMethod !== "card" || !cardMountRef.current) return;
+    if (cardElement) { cardElement.destroy(); setCardElement(null); }
+    const elements = stripeInstance.elements();
+    const card = elements.create("card", {
+      style: {
+        base: { fontSize: "16px", fontFamily: "'Inter', sans-serif", color: "#1A1A2E", "::placeholder": { color: "#9CA3AF" } },
+        invalid: { color: "#EF4444" },
+      },
+      hidePostalCode: true,
+    });
+    card.mount(cardMountRef.current);
+    setCardElement(card);
+    return () => { card.destroy(); };
+  }, [stripeReady, stripeInstance, payMethod]);
+
+  const handlePay = async () => {
     setProcessing(true);
-    setTimeout(() => { setProcessing(false); setDone(true); }, 1800);
+    setPayError(null);
+    try {
+      // 1. Create PaymentIntent via API
+      const res = await fetch("/api/create-payment-intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: Math.round(totalPrice * 100),
+          currency: "eur",
+          paymentMethod: payMethod,
+          customerEmail: email,
+          customerName: name,
+          orderDetails: { ...orderDetails, delivery: del, phone, addr, nif },
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erro ao criar pagamento");
+      const { clientSecret } = data;
+      const oid = `ORD-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+      setOrderId(oid);
+
+      // 2. Confirm with Stripe
+      if (payMethod === "card") {
+        if (!stripeInstance || !cardElement) throw new Error("Stripe não carregado");
+        const { error } = await stripeInstance.confirmCardPayment(clientSecret, {
+          payment_method: { card: cardElement, billing_details: { name, email, phone } },
+        });
+        if (error) throw new Error(error.message);
+        setDone(true);
+      } else if (payMethod === "mbway") {
+        const num = (mbwayPhone || phone).replace(/^(\+351|351)/, "");
+        if (!num || num.length < 9) throw new Error("Introduza o número MB WAY");
+        const { error } = await stripeInstance.confirmMbWayPayment(clientSecret, {
+          payment_method: { mb_way: {}, billing_details: { name, email, phone: `+351${num}` } },
+        });
+        if (error) throw new Error(error.message);
+        setDone(true);
+      } else if (payMethod === "multibanco") {
+        const { error, paymentIntent } = await stripeInstance.confirmMultibancoPayment(clientSecret, {
+          payment_method: { multibanco: {}, billing_details: { name, email } },
+          return_url: `${window.location.origin}?order=${oid}`,
+        });
+        if (error) throw new Error(error.message);
+        const voucher = paymentIntent?.next_action?.multibanco_display_details;
+        if (voucher) setMbRef({ entity: voucher.entity, reference: voucher.reference });
+        setDone(true);
+      }
+    } catch (err) {
+      setPayError(err.message);
+    } finally {
+      setProcessing(false);
+    }
   };
 
   const canSubmit = name && email && addr && (
-    payMethod === "card" ? (cardNum.length >= 16 && cardExp.length >= 4 && cardCvc.length >= 3) :
-    payMethod === "mbway" ? mbwayPhone.length >= 9 :
+    payMethod === "card" ? stripeReady :
+    payMethod === "mbway" ? (mbwayPhone || phone).length >= 9 :
     true
   );
 
   if (done) {
-    const oid = `ORD-${String(Math.floor(Math.random() * 9000) + 1000)}`;
     return (
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "60px 20px", textAlign: "center" }}>
         <div style={{ width: 80, height: 80, borderRadius: "50%", background: "#D1FAE5", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}><CheckCircle2 size={40} color={T.success} /></div>
-        <h2 style={{ fontSize: 28, fontScale: 800, margin: "0 0 8px" }}>Encomenda Confirmada!</h2>
+        <h2 style={{ fontSize: 28, fontWeight: 800, margin: "0 0 8px" }}>Encomenda Confirmada!</h2>
         <p style={{ color: T.textMuted, marginBottom: 8 }}>Receberá um email com os detalhes e tracking.</p>
-        {payMethod === "multibanco" && (
+        {payMethod === "multibanco" && mbRef && (
           <Card style={{ padding: 20, marginBottom: 20, background: "#FEF3C7", border: "1px solid #FDE68A" }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 8, color: "#92400E" }}>Referência Multibanco</div>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 14 }}><span style={{ color: "#92400E" }}>Entidade:</span><span style={{ fontScale: 700, fontFamily: "monospace" }}>21 312</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 14 }}><span style={{ color: "#92400E" }}>Referência:</span><span style={{ fontScale: 700, fontFamily: "monospace" }}>{Math.floor(100000000 + Math.random() * 900000000)}</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 14 }}><span style={{ color: "#92400E" }}>Montante:</span><span style={{ fontScale: 700 }}>€{totalPrice.toFixed(2)}</span></div>
-            <div style={{ fontSize: 12, color: "#92400E", marginTop: 8 }}>Válida por 48h. A encomenda será processada após confirmação do pagamento.</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 8, color: "#92400E" }}>Referência Multibanco</div>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 14 }}><span style={{ color: "#92400E" }}>Entidade:</span><span style={{ fontWeight: 700, fontFamily: "monospace" }}>{mbRef.entity}</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 14 }}><span style={{ color: "#92400E" }}>Referência:</span><span style={{ fontWeight: 700, fontFamily: "monospace" }}>{mbRef.reference}</span></div>
+            <div style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", fontSize: 14 }}><span style={{ color: "#92400E" }}>Montante:</span><span style={{ fontWeight: 700 }}>€{totalPrice.toFixed(2)}</span></div>
+            <div style={{ fontSize: 12, color: "#92400E", marginTop: 8 }}>Pague no multibanco ou homebanking. A encomenda será processada após confirmação.</div>
           </Card>
         )}
         {payMethod === "mbway" && (
           <Card style={{ padding: 20, marginBottom: 20, background: "#DBEAFE", border: "1px solid #BFDBFE" }}>
-            <div style={{ fontScale: 700, fontSize: 14, marginBottom: 4, color: "#1E40AF" }}>MB WAY enviado</div>
-            <div style={{ fontSize: 13, color: "#1E40AF" }}>Confirme o pagamento de €{totalPrice.toFixed(2)} na app MB WAY no número {mbwayPhone || phone}.</div>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4, color: "#1E40AF" }}>MB WAY enviado</div>
+            <div style={{ fontSize: 13, color: "#1E40AF" }}>Confirme o pagamento de €{totalPrice.toFixed(2)} na app MB WAY.</div>
           </Card>
         )}
         <Card style={{ padding: 24, textAlign: "left", marginBottom: 24 }}>
-          {[["Nº Encomenda", oid, T.primary], ["Ficheiro", file?.name], ["Total", `€${totalPrice.toFixed(2)}`], ["Pagamento", payMethod === "card" ? "Cartão" : payMethod === "mbway" ? "MB WAY" : "Multibanco"], ["Prazo", del === "express" ? "1-2 dias úteis" : "3-5 dias úteis"]].map(([l, v, c]) => (
+          {[["Nº Encomenda", orderId, T.primary], ["Ficheiro", file?.name], ["Total", `€${totalPrice.toFixed(2)}`], ["Pagamento", payMethod === "card" ? "Cartão" : payMethod === "mbway" ? "MB WAY" : "Multibanco"], ["Prazo", del === "express" ? "1-2 dias úteis" : "3-5 dias úteis"]].map(([l, v, c]) => (
             <div key={l} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: `1px solid ${T.border}` }}>
-              <span style={{ color: T.textMuted }}>{l}</span><span style={{ fontScale: 700, color: c || T.text }}>{v}</span>
+              <span style={{ color: T.textMuted }}>{l}</span><span style={{ fontWeight: 700, color: c || T.text }}>{v}</span>
             </div>
           ))}
         </Card>
@@ -1108,7 +1190,7 @@ function CheckoutPage({ pr, file, onBack, onReset }) {
 
   const Input = ({ label, val, set, ph, type = "text", style: s }) => (
     <div style={{ marginBottom: 12, ...s }}>
-      <label style={{ fontSize: 13, fontScale: 600, color: "#555", display: "block", marginBottom: 6 }}>{label}</label>
+      <label style={{ fontSize: 13, fontWeight: 600, color: "#555", display: "block", marginBottom: 6 }}>{label}</label>
       <input type={type} value={val} onChange={e => set(e.target.value)} placeholder={ph}
         style={{ width: "100%", padding: "12px 16px", borderRadius: 12, border: `1px solid ${T.border}`, fontSize: 14, fontFamily: "inherit", boxSizing: "border-box", outline: "none" }} />
     </div>
@@ -1119,12 +1201,12 @@ function CheckoutPage({ pr, file, onBack, onReset }) {
       <Btn v="ghost" sz="sm" onClick={onBack} style={{ marginBottom: 16 }}><ArrowLeft size={16} /> Voltar</Btn>
       <div style={{ textAlign: "center", marginBottom: 28 }}>
         <Badge color={T.primary} size="md">PASSO 3 DE 3</Badge>
-        <h2 style={{ fontSize: 26, fontScale: 800, margin: "14px 0 0" }}>Finalizar Encomenda</h2>
+        <h2 style={{ fontSize: 26, fontWeight: 800, margin: "14px 0 0" }}>Finalizar Encomenda</h2>
       </div>
 
       {/* Contact */}
       <Card style={{ padding: 22, marginBottom: 18 }}>
-        <div style={{ fontScale: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}><Mail size={16} color={T.primary} /> Dados de Contacto</div>
+        <div style={{ fontWeight: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}><Mail size={16} color={T.primary} /> Dados de Contacto</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 14px" }}>
           <Input label="Nome *" val={name} set={setName} ph="Nome completo" />
           <Input label="Email *" val={email} set={setEmail} ph="email@exemplo.com" type="email" />
@@ -1136,18 +1218,18 @@ function CheckoutPage({ pr, file, onBack, onReset }) {
 
       {/* Delivery */}
       <Card style={{ padding: 22, marginBottom: 18 }}>
-        <div style={{ fontScale: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}><Truck size={16} color={T.primary} /> Entrega</div>
+        <div style={{ fontWeight: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}><Truck size={16} color={T.primary} /> Entrega</div>
         <div style={{ display: "flex", gap: 10 }}>
           {[{ k: "standard", l: "Standard", d: "3-5 dias úteis", p: "€3.50", icon: "📦" }, { k: "express", l: "Expresso", d: "24-48h", p: "€8.00", icon: "⚡" }].map(o => (
             <div key={o.k} onClick={() => setDel(o.k)} style={{ flex: 1, padding: 16, borderRadius: 14, cursor: "pointer", border: `2px solid ${del === o.k ? T.primary : T.border}`, background: del === o.k ? `${T.primary}06` : "#fff", transition: "all 0.2s" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ fontSize: 20 }}>{o.icon}</span>
                 <div>
-                  <div style={{ fontScale: 700, fontSize: 14 }}>{o.l}</div>
+                  <div style={{ fontWeight: 700, fontSize: 14 }}>{o.l}</div>
                   <div style={{ fontSize: 12, color: T.textMuted }}>{o.d}</div>
                 </div>
               </div>
-              <div style={{ fontScale: 700, color: T.primary, marginTop: 8, fontSize: 15 }}>{o.p}</div>
+              <div style={{ fontWeight: 700, color: T.primary, marginTop: 8, fontSize: 15 }}>{o.p}</div>
             </div>
           ))}
         </div>
@@ -1155,7 +1237,7 @@ function CheckoutPage({ pr, file, onBack, onReset }) {
 
       {/* Payment Method */}
       <Card style={{ padding: 22, marginBottom: 18 }}>
-        <div style={{ fontScale: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}><CreditCard size={16} color={T.primary} /> Método de Pagamento</div>
+        <div style={{ fontWeight: 700, marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}><CreditCard size={16} color={T.primary} /> Método de Pagamento</div>
         <div style={{ display: "flex", gap: 8, marginBottom: 18 }}>
           {[
             { k: "card", l: "Cartão", icon: CreditCard, desc: "Visa / Mastercard" },
@@ -1168,22 +1250,19 @@ function CheckoutPage({ pr, file, onBack, onReset }) {
               background: payMethod === m.k ? `${T.primary}06` : "#fff", transition: "all 0.2s",
             }}>
               <m.icon size={22} color={payMethod === m.k ? T.primary : T.textMuted} style={{ marginBottom: 6 }} />
-              <div style={{ fontScale: 600, fontSize: 13 }}>{m.l}</div>
+              <div style={{ fontWeight: 600, fontSize: 13 }}>{m.l}</div>
               <div style={{ fontSize: 11, color: T.textMuted }}>{m.desc}</div>
             </div>
           ))}
         </div>
 
-        {/* Card fields */}
+        {/* Stripe Card Element */}
         {payMethod === "card" && (
           <div style={{ background: "#F8FAFC", borderRadius: 14, padding: 18 }}>
-            <Input label="Número do Cartão" val={cardNum} set={v => setCardNum(v.replace(/\D/g, "").slice(0, 16))} ph="4242 4242 4242 4242" />
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-              <Input label="Validade" val={cardExp} set={v => { const clean = v.replace(/\D/g, "").slice(0, 4); setCardExp(clean.length > 2 ? clean.slice(0, 2) + "/" + clean.slice(2) : clean); }} ph="MM/AA" />
-              <Input label="CVC" val={cardCvc} set={v => setCardCvc(v.replace(/\D/g, "").slice(0, 4))} ph="123" />
-            </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: T.textMuted, marginTop: 4 }}>
-              <Shield size={13} color={T.success} /> Pagamento seguro com encriptação SSL
+            <label style={{ fontSize: 13, fontWeight: 600, color: "#555", display: "block", marginBottom: 8 }}>Dados do Cartão</label>
+            <div ref={cardMountRef} style={{ padding: "14px 16px", borderRadius: 12, border: `1px solid ${T.border}`, background: "#fff", minHeight: 22 }} />
+            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: T.textMuted, marginTop: 10 }}>
+              <Shield size={13} color={T.success} /> Pagamento seguro processado pela Stripe
             </div>
           </div>
         )}
@@ -1202,26 +1281,39 @@ function CheckoutPage({ pr, file, onBack, onReset }) {
         {payMethod === "multibanco" && (
           <div style={{ background: "#F8FAFC", borderRadius: 14, padding: 18, textAlign: "center" }}>
             <Landmark size={28} color={T.primary} style={{ marginBottom: 8 }} />
-            <div style={{ fontScale: 600, fontSize: 14, marginBottom: 4 }}>Referência Multibanco</div>
+            <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 4 }}>Referência Multibanco</div>
             <div style={{ fontSize: 13, color: T.textMuted }}>Após confirmar, receberá os dados de pagamento por email. A encomenda será processada após confirmação.</div>
           </div>
         )}
       </Card>
 
+      {/* Error */}
+      {payError && (
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 16px", borderRadius: 12, background: "#FEE2E2", border: "1px solid #FECACA", marginBottom: 18 }}>
+          <AlertCircle size={18} color={T.danger} />
+          <span style={{ fontSize: 13, color: "#991B1B", fontWeight: 500, flex: 1 }}>{payError}</span>
+          <button onClick={() => setPayError(null)} style={{ background: "none", border: "none", cursor: "pointer", padding: 4 }}><X size={14} color="#991B1B" /></button>
+        </div>
+      )}
+
       {/* Order Summary & Submit */}
       <Card style={{ padding: 22, marginBottom: 20 }}>
-        <div style={{ fontScale: 700, marginBottom: 14 }}>Resumo</div>
+        <div style={{ fontWeight: 700, marginBottom: 14 }}>Resumo</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, marginBottom: 14 }}>
-          <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: T.textMuted }}>Impressão</span><span style={{ fontScale: 600 }}>€{pr?.total}</span></div>
-          <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: T.textMuted }}>Envio ({del === "express" ? "Expresso" : "Standard"})</span><span style={{ fontScale: 600 }}>€{del === "express" ? "8.00" : "3.50"}</span></div>
+          <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: T.textMuted }}>Impressão</span><span style={{ fontWeight: 600 }}>€{(pr?.total || 0).toFixed(2)}</span></div>
+          <div style={{ display: "flex", justifyContent: "space-between" }}><span style={{ color: T.textMuted }}>Envio ({del === "express" ? "Expresso" : "Standard"})</span><span style={{ fontWeight: 600 }}>€{del === "express" ? "8.00" : "3.50"}</span></div>
           <div style={{ height: 1, background: T.border, margin: "6px 0" }} />
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18 }}><span style={{ fontScale: 700 }}>Total</span><span style={{ fontScale: 900, color: T.primary }}>€{totalPrice.toFixed(2)}</span></div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18 }}><span style={{ fontWeight: 700 }}>Total</span><span style={{ fontWeight: 900, color: T.primary }}>€{totalPrice.toFixed(2)}</span></div>
           <div style={{ fontSize: 12, color: T.textMuted, textAlign: "right" }}>IVA não incluído</div>
         </div>
         <Btn v="accent" sz="lg" style={{ width: "100%", justifyContent: "center" }} onClick={handlePay} disabled={!canSubmit || processing}>
           {processing ? <><RefreshCw size={18} style={{ animation: "spin 1s linear infinite" }} /> A processar...</> : <><CreditCard size={18} /> Pagar €{totalPrice.toFixed(2)}</>}
         </Btn>
-        {!canSubmit && <div style={{ fontSize: 12, color: T.textMuted, textAlign: "center", marginTop: 8 }}>Preencha todos os campos obrigatórios</div>}
+        {!canSubmit && !processing && (
+          <div style={{ fontSize: 12, color: T.textMuted, textAlign: "center", marginTop: 8 }}>
+            {payMethod === "card" && !stripeReady ? "A carregar Stripe..." : "Preencha todos os campos obrigatórios"}
+          </div>
+        )}
       </Card>
     </div>
   );
@@ -1238,7 +1330,7 @@ function TrackingPage() {
   return (
     <div style={{ maxWidth: 580, margin: "0 auto", padding: "50px 20px" }}>
       <div style={{ textAlign: "center", marginBottom: 28 }}>
-        <h2 style={{ fontSize: 28, fontScale: 800, margin: "0 0 8px" }}>Acompanhar Encomenda</h2>
+        <h2 style={{ fontSize: 28, fontWeight: 800, margin: "0 0 8px" }}>Acompanhar Encomenda</h2>
         <p style={{ color: T.textMuted }}>Introduza o número da sua encomenda</p>
       </div>
       <div style={{ display: "flex", gap: 10, marginBottom: 28 }}>
@@ -1247,12 +1339,12 @@ function TrackingPage() {
         <Btn v="accent" sz="lg" onClick={search}><Search size={18} /></Btn>
       </div>
       {found === "nf" && (
-        <Card style={{ padding: 28, textAlign: "center" }}><AlertCircle size={36} color={T.danger} style={{ marginBottom: 10 }} /><div style={{ fontScale: 700 }}>Não encontrada</div><div style={{ color: T.textMuted, marginTop: 4 }}>Verifique o número e tente novamente.</div></Card>
+        <Card style={{ padding: 28, textAlign: "center" }}><AlertCircle size={36} color={T.danger} style={{ marginBottom: 10 }} /><div style={{ fontWeight: 700 }}>Não encontrada</div><div style={{ color: T.textMuted, marginTop: 4 }}>Verifique o número e tente novamente.</div></Card>
       )}
       {found && found !== "nf" && (
         <Card style={{ padding: 24 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-            <div><div style={{ fontScale: 800, fontSize: 20, color: T.primary }}>{found.id}</div><div style={{ color: T.textMuted, fontSize: 13 }}>{found.file}</div></div>
+            <div><div style={{ fontWeight: 800, fontSize: 20, color: T.primary }}>{found.id}</div><div style={{ color: T.textMuted, fontSize: 13 }}>{found.file}</div></div>
             <Badge color={STATUS_MAP[found.status]?.color} bg={STATUS_MAP[found.status]?.bg} size="md">{STATUS_MAP[found.status]?.label}</Badge>
           </div>
           <div style={{ paddingLeft: 30, position: "relative" }}>
@@ -1265,7 +1357,7 @@ function TrackingPage() {
                     {done ? <Check size={12} color="#fff" /> : <div style={{ width: 6, height: 6, borderRadius: 3, background: "#CCC" }} />}
                   </div>
                   {i < flow.length - 1 && <div style={{ position: "absolute", left: -20, top: 22, width: 2, height: 22, background: done && i < ci ? T.primary : "#E5E7EB" }} />}
-                  <span style={{ fontScale: 600, fontSize: 14, color: done ? T.text : "#CCC" }}>{STATUS_MAP[s]?.label}</span>
+                  <span style={{ fontWeight: 600, fontSize: 14, color: done ? T.text : "#CCC" }}>{STATUS_MAP[s]?.label}</span>
                 </div>
               );
             })}
@@ -1307,7 +1399,7 @@ function FarmPage() {
   if (view === "overview") return (
     <div style={{ padding: 24 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <div><h2 style={{ fontSize: 24, fontScale: 800, margin: 0 }}>Dashboard Farm</h2><p style={{ color: T.textMuted, margin: "4px 0 0", fontSize: 14 }}>Visão geral da operação</p></div>
+        <div><h2 style={{ fontSize: 24, fontWeight: 800, margin: 0 }}>Dashboard Farm</h2><p style={{ color: T.textMuted, margin: "4px 0 0", fontSize: 14 }}>Visão geral da operação</p></div>
         <div style={{ display: "flex", gap: 8 }}>
           <Btn v="secondary" sz="sm" onClick={() => setView("orders")}><FileText size={16} /> Encomendas</Btn>
           <Btn v="secondary" sz="sm" onClick={() => setView("printers")}><Printer size={16} /> Impressoras</Btn>
@@ -1320,7 +1412,7 @@ function FarmPage() {
         <Stat label="Tempo Médio" value="4.2h" sub="por encomenda" icon={Clock} color="#3B82F6" />
       </div>
       <div style={{ marginBottom: 24 }}>
-        <div style={{ fontScale: 700, fontSize: 15, marginBottom: 12 }}>Impressoras</div>
+        <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 12 }}>Impressoras</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: 12 }}>
           {printers.map(p => (
             <Card key={p.id} style={{ padding: 16 }} hover onClick={() => setView("printers")}>
@@ -1330,7 +1422,7 @@ function FarmPage() {
                   {p.status === "printing" ? "A imprimir" : p.status === "idle" ? "Livre" : "Cura"}
                 </Badge>
               </div>
-              <div style={{ fontScale: 700, fontSize: 14 }}>{p.name}</div>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>{p.name}</div>
               {p.status === "printing" && (<>
                 <Progress val={p.progress} color={T.success} style={{ marginTop: 8 }} />
                 <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4, fontSize: 12, color: T.textMuted }}><span>{p.job}</span><span>{p.progress}%</span></div>
@@ -1341,23 +1433,23 @@ function FarmPage() {
       </div>
       <div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <div style={{ fontScale: 700, fontSize: 15 }}>Encomendas</div>
+          <div style={{ fontWeight: 700, fontSize: 15 }}>Encomendas</div>
           <Btn v="ghost" sz="sm" onClick={() => setView("orders")}>Ver todas <ChevronRight size={16} /></Btn>
         </div>
         <Card style={{ overflow: "hidden" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead><tr style={{ background: "#F8FAFC" }}>
-              {["ID", "Cliente", "Ficheiro", "Tech", "Estado", "Preço", ""].map(h => <th key={h} style={{ padding: "11px 14px", textAlign: "left", fontScale: 600, color: T.textMuted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>{h}</th>)}
+              {["ID", "Cliente", "Ficheiro", "Tech", "Estado", "Preço", ""].map(h => <th key={h} style={{ padding: "11px 14px", textAlign: "left", fontWeight: 600, color: T.textMuted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5 }}>{h}</th>)}
             </tr></thead>
             <tbody>
               {orders.slice(0, 5).map(o => (
                 <tr key={o.id} style={{ borderTop: `1px solid ${T.border}` }}>
-                  <td style={{ padding: "11px 14px", fontScale: 700, color: T.primary }}>{o.id}</td>
+                  <td style={{ padding: "11px 14px", fontWeight: 700, color: T.primary }}>{o.id}</td>
                   <td style={{ padding: "11px 14px" }}>{o.client}</td>
                   <td style={{ padding: "11px 14px", fontFamily: "monospace", fontSize: 12 }}>{o.file}</td>
                   <td style={{ padding: "11px 14px" }}><Badge color={o.tech === "fdm" ? T.warning : T.purple}>{o.tech.toUpperCase()}</Badge></td>
                   <td style={{ padding: "11px 14px" }}><Badge color={STATUS_MAP[o.status]?.color} bg={STATUS_MAP[o.status]?.bg}>{STATUS_MAP[o.status]?.label}</Badge></td>
-                  <td style={{ padding: "11px 14px", fontScale: 600 }}>€{o.price.toFixed(2)}</td>
+                  <td style={{ padding: "11px 14px", fontWeight: 600 }}>€{o.price.toFixed(2)}</td>
                   <td style={{ padding: "11px 14px" }}>{!["delivered", "cancelled"].includes(o.status) && <Btn v="ghost" sz="sm" onClick={() => advance(o.id)}><ChevronRight size={15} /></Btn>}</td>
                 </tr>
               ))}
@@ -1372,7 +1464,7 @@ function FarmPage() {
     <div style={{ padding: 24 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
         <Btn v="ghost" sz="sm" onClick={() => setView("overview")}><ArrowLeft size={16} /></Btn>
-        <h2 style={{ fontSize: 20, fontScale: 800, margin: 0 }}>Encomendas</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Encomendas</h2>
       </div>
       <div style={{ display: "flex", gap: 6, marginBottom: 18, flexWrap: "wrap" }}>
         {[{ k: "all", l: "Todas" }, ...Object.entries(STATUS_MAP).map(([k, v]) => ({ k, l: v.label }))].map(f => (
@@ -1382,12 +1474,12 @@ function FarmPage() {
       {sel && (
         <Card style={{ padding: 22, marginBottom: 18 }}>
           <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-            <div><div style={{ fontScale: 800, fontSize: 20, color: T.primary }}>{sel.id}</div><div style={{ color: T.textMuted, fontSize: 13 }}>{sel.client} · {sel.email}</div></div>
+            <div><div style={{ fontWeight: 800, fontSize: 20, color: T.primary }}>{sel.id}</div><div style={{ color: T.textMuted, fontSize: 13 }}>{sel.client} · {sel.email}</div></div>
             <Btn v="ghost" sz="sm" onClick={() => setSel(null)}><X size={16} /></Btn>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14, marginBottom: 16 }}>
             {[["Ficheiro", sel.file], ["Tech/Mat", `${sel.tech.toUpperCase()} - ${sel.material}`], ["Volume", `${sel.volume} cm³`], ["Preço", `€${sel.price.toFixed(2)}`], ["Data", sel.date], ["Prioridade", sel.priority === "high" ? "Alta" : "Normal"]].map(([l, v]) => (
-              <div key={l}><div style={{ fontSize: 11, color: T.textMuted }}>{l}</div><div style={{ fontScale: 600, marginTop: 2, fontSize: 14 }}>{v}</div></div>
+              <div key={l}><div style={{ fontSize: 11, color: T.textMuted }}>{l}</div><div style={{ fontWeight: 600, marginTop: 2, fontSize: 14 }}>{v}</div></div>
             ))}
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -1402,17 +1494,17 @@ function FarmPage() {
       <Card style={{ overflow: "hidden" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead><tr style={{ background: "#F8FAFC" }}>
-            {["ID", "Cliente", "Tech", "Estado", "Impressora", "Preço", "Prior."].map(h => <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontScale: 600, color: T.textMuted, fontSize: 11, textTransform: "uppercase" }}>{h}</th>)}
+            {["ID", "Cliente", "Tech", "Estado", "Impressora", "Preço", "Prior."].map(h => <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 600, color: T.textMuted, fontSize: 11, textTransform: "uppercase" }}>{h}</th>)}
           </tr></thead>
           <tbody>
             {filtered.map(o => (
               <tr key={o.id} onClick={() => setSel(o)} style={{ borderTop: `1px solid ${T.border}`, cursor: "pointer", background: sel?.id === o.id ? `${T.primary}06` : "transparent" }}>
-                <td style={{ padding: "10px 12px", fontScale: 700, color: T.primary }}>{o.id}</td>
+                <td style={{ padding: "10px 12px", fontWeight: 700, color: T.primary }}>{o.id}</td>
                 <td style={{ padding: "10px 12px" }}>{o.client}</td>
                 <td style={{ padding: "10px 12px" }}><Badge color={o.tech === "fdm" ? T.warning : T.purple}>{o.tech.toUpperCase()}</Badge></td>
                 <td style={{ padding: "10px 12px" }}><Badge color={STATUS_MAP[o.status]?.color} bg={STATUS_MAP[o.status]?.bg}>{STATUS_MAP[o.status]?.label}</Badge></td>
                 <td style={{ padding: "10px 12px", fontSize: 12 }}>{o.printer ? printers.find(p => p.id === o.printer)?.name || "—" : "—"}</td>
-                <td style={{ padding: "10px 12px", fontScale: 600 }}>€{o.price.toFixed(2)}</td>
+                <td style={{ padding: "10px 12px", fontWeight: 600 }}>€{o.price.toFixed(2)}</td>
                 <td style={{ padding: "10px 12px" }}>{o.priority === "high" ? <Badge color={T.danger} bg="#FEE2E2">Alta</Badge> : "—"}</td>
               </tr>
             ))}
@@ -1426,7 +1518,7 @@ function FarmPage() {
     <div style={{ padding: 24 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
         <Btn v="ghost" sz="sm" onClick={() => setView("overview")}><ArrowLeft size={16} /></Btn>
-        <h2 style={{ fontSize: 20, fontScale: 800, margin: 0 }}>Impressoras</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Impressoras</h2>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 16 }}>
         {printers.map(p => (
@@ -1434,7 +1526,7 @@ function FarmPage() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
               <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                 <span style={{ fontSize: 28 }}>{p.type === "fdm" ? "🖨️" : "💎"}</span>
-                <div><div style={{ fontScale: 700, fontSize: 15 }}>{p.name}</div><div style={{ fontSize: 12, color: T.textMuted }}>{p.type.toUpperCase()}</div></div>
+                <div><div style={{ fontWeight: 700, fontSize: 15 }}>{p.name}</div><div style={{ fontSize: 12, color: T.textMuted }}>{p.type.toUpperCase()}</div></div>
               </div>
               <Badge color={p.status === "printing" ? T.success : p.status === "idle" ? T.textMuted : T.purple} bg={p.status === "printing" ? "#D1FAE5" : p.status === "idle" ? "#F1F5F9" : "#EDE9FE"} size="md">
                 {p.status === "printing" ? "A imprimir" : p.status === "idle" ? "Disponível" : "Cura"}
@@ -1442,7 +1534,7 @@ function FarmPage() {
             </div>
             {p.status === "printing" && (
               <div style={{ background: "#F8FAFC", borderRadius: 12, padding: 14 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}><span style={{ fontScale: 600 }}>{p.job}</span><span style={{ fontScale: 700, color: T.success }}>{p.progress}%</span></div>
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}><span style={{ fontWeight: 600 }}>{p.job}</span><span style={{ fontWeight: 700, color: T.success }}>{p.progress}%</span></div>
                 <Progress val={p.progress} color={T.success} h={8} />
                 <div style={{ fontSize: 12, color: T.textMuted, marginTop: 6 }}>ETA: {p.eta}</div>
               </div>
@@ -1486,11 +1578,11 @@ function CookieBanner() {
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={() => setVisible(false)}
-            style={{ padding: "8px 20px", borderRadius: 10, border: "1px solid #475569", background: "transparent", color: "#94A3B8", fontSize: 13, fontScale: 600, cursor: "pointer" }}>
+            style={{ padding: "8px 20px", borderRadius: 10, border: "1px solid #475569", background: "transparent", color: "#94A3B8", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
             Rejeitar
           </button>
           <button onClick={() => setVisible(false)}
-            style={{ padding: "8px 20px", borderRadius: 10, border: "none", background: T.primary, color: "#fff", fontSize: 13, fontScale: 600, cursor: "pointer" }}>
+            style={{ padding: "8px 20px", borderRadius: 10, border: "none", background: T.primary, color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
             Aceitar
           </button>
         </div>
@@ -1525,7 +1617,7 @@ export default function App() {
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", height: 64 }}>
           <div onClick={() => setPage("home")} style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
             <div style={{ width: 34, height: 34, borderRadius: 10, background: T.primary, display: "flex", alignItems: "center", justifyContent: "center" }}><Layers size={18} color="#fff" /></div>
-            <span style={{ fontScale: 800, fontSize: 17, color: scrolled || page !== "home" ? T.text : "#fff" }}>Print3D Farm</span>
+            <span style={{ fontWeight: 800, fontSize: 17, color: scrolled || page !== "home" ? T.text : "#fff" }}>Print3D Farm</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             {[
@@ -1536,7 +1628,7 @@ export default function App() {
               <button key={n.k} onClick={() => setPage(n.k)}
                 style={{
                   background: page === n.k ? (scrolled || page !== "home" ? `${T.primary}10` : "rgba(255,255,255,0.15)") : "transparent",
-                  border: "none", borderRadius: 10, padding: "8px 16px", fontSize: 14, fontScale: 600, cursor: "pointer",
+                  border: "none", borderRadius: 10, padding: "8px 16px", fontSize: 14, fontWeight: 600, cursor: "pointer",
                   color: scrolled || page !== "home" ? (page === n.k ? T.primary : T.textMuted) : (page === n.k ? "#fff" : "rgba(255,255,255,0.7)"),
                   display: "flex", alignItems: "center", gap: 6, transition: "all 0.2s",
                 }}>
