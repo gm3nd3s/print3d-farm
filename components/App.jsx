@@ -93,14 +93,14 @@ const COLORS_SLA = [
 const FINISHES = {
   fdm: {
     none: { name: "Sem acabamento", desc: "Peça tal como sai da impressora", icon: "📦", mult: 1.0 },
-    sanding: { name: "Lixamento", desc: "Superfície suave, sem marcas de camada", icon: "✨", mult: 1.25 },
-    painting: { name: "Pintura", desc: "Cor personalizada, acabamento profissional", icon: "🎨", mult: 1.50 },
+    sanding: { name: "Lixamento", desc: "Superfície suave, sem marcas de camada", icon: "✨", mult: 1.40 },
+    painting: { name: "Pintura", desc: "Cor personalizada, acabamento profissional", icon: "🎨", mult: 1.75 },
     smoothing: { name: "Acetone Smoothing", desc: "Superfície lisa tipo injeção (ABS/ASA)", icon: "💎", mult: 1.35, only: ["abs", "asa"] },
   },
   sla: {
     none: { name: "Sem acabamento", desc: "Peça curada, suportes removidos", icon: "📦", mult: 1.0 },
-    sanding: { name: "Lixamento", desc: "Superfície extra suave", icon: "✨", mult: 1.20 },
-    painting: { name: "Pintura", desc: "Cor personalizada, acabamento premium", icon: "🎨", mult: 1.45 },
+    sanding: { name: "Lixamento", desc: "Superfície extra suave", icon: "✨", mult: 1.35 },
+    painting: { name: "Pintura", desc: "Cor personalizada, acabamento premium", icon: "🎨", mult: 1.70 },
     polish: { name: "Polimento", desc: "Acabamento transparente/brilhante", icon: "💎", mult: 1.30 },
   },
 };
@@ -114,7 +114,7 @@ function analyzeDFM(fd, tech) {
   const { dim, vol, tri } = fd;
   if (dim.x < 0.1 || dim.y < 0.1 || dim.z < 0.1) warnings.push({ level: "error", msg: "Paredes muito finas detectadas — verifique o modelo" });
   if (vol < 0.5) warnings.push({ level: "warn", msg: "Peça muito pequena — verifique a escala do modelo" });
-  const maxDim = tech === "sla" ? 20 : 25;
+  const maxDim = tech === "sla" ? 20 : 40;
   if (dim.x > maxDim || dim.y > maxDim || dim.z > maxDim) warnings.push({ level: "error", msg: `Peça excede o volume de impressão ${tech.toUpperCase()} (máx ${maxDim}cm)` });
   if (tri < 100) warnings.push({ level: "warn", msg: "Baixa resolução do modelo — pode apresentar artefactos" });
   if (tri > 500000) warnings.push({ level: "info", msg: "Modelo muito detalhado — o tempo de processamento pode ser maior" });
@@ -611,7 +611,7 @@ function LandingPage({ onNavigate }) {
               </div>
               <div style={{ marginTop: 16, padding: "12px 16px", borderRadius: 12, background: key === "fdm" ? "#EFF6FF" : "#F5F3FF" }}>
                 <div style={{ fontSize: 13, color: T.textMuted }}>
-                  {key === "fdm" ? "Resolução: 0.08mm a 0.3mm · Volume máx: 256×256×256mm" : "Resolução: 25μm a 50μm · Volume máx: 218×123×250mm"}
+                  {key === "fdm" ? "Resolução: 0.08mm a 0.3mm · Volume máx: 400×400×400mm" : "Resolução: 25μm a 50μm · Volume máx: 218×123×250mm"}
                 </div>
               </div>
             </Card>
@@ -1048,6 +1048,17 @@ function OrderPage() {
   if (step === 3) return <CheckoutPage pr={pr} file={file} orderDetails={{ file: file?.name, tech, material: mat, quality: qual, finish, qty }} onBack={() => setStep(2)} onReset={() => { setStep(1); setFile(null); setFd(null); setStlBuf(null); setQty(1); }} />;
 }
 
+const T_BORDER = "#E5E7EB";
+function CheckoutInput({ label, val, set, ph, type = "text", style: s }) {
+  return (
+    <div style={{ marginBottom: 12, ...s }}>
+      <label style={{ fontSize: 13, fontWeight: 600, color: "#555", display: "block", marginBottom: 6 }}>{label}</label>
+      <input type={type} value={val} onChange={e => set(e.target.value)} placeholder={ph}
+        style={{ width: "100%", padding: "12px 16px", borderRadius: 12, border: `1px solid ${T_BORDER}`, fontSize: 14, fontFamily: "inherit", boxSizing: "border-box", outline: "none" }} />
+    </div>
+  );
+}
+
 function CheckoutPage({ pr, file, orderDetails, onBack, onReset }) {
   const [name, setName] = useState(""); const [email, setEmail] = useState("");
   const [phone, setPhone] = useState(""); const [addr, setAddr] = useState("");
@@ -1078,19 +1089,28 @@ function CheckoutPage({ pr, file, orderDetails, onBack, onReset }) {
 
   // Mount Stripe Card Element
   useEffect(() => {
-    if (!stripeReady || !stripeInstance || payMethod !== "card" || !cardMountRef.current) return;
-    if (cardElement) { cardElement.destroy(); setCardElement(null); }
-    const elements = stripeInstance.elements();
-    const card = elements.create("card", {
-      style: {
-        base: { fontSize: "16px", fontFamily: "'Inter', sans-serif", color: "#1A1A2E", "::placeholder": { color: "#9CA3AF" } },
-        invalid: { color: "#EF4444" },
-      },
-      hidePostalCode: true,
-    });
-    card.mount(cardMountRef.current);
-    setCardElement(card);
-    return () => { card.destroy(); };
+    if (!stripeReady || !stripeInstance || payMethod !== "card") return;
+    // Wait for the DOM ref to be available after render
+    const timer = setTimeout(() => {
+      if (!cardMountRef.current) return;
+      try {
+        const elements = stripeInstance.elements();
+        const card = elements.create("card", {
+          style: {
+            base: { fontSize: "16px", fontFamily: "'Inter', sans-serif", color: "#1A1A2E", "::placeholder": { color: "#9CA3AF" } },
+            invalid: { color: "#EF4444" },
+          },
+          hidePostalCode: true,
+        });
+        card.mount(cardMountRef.current);
+        setCardElement(card);
+        return () => { try { card.destroy(); } catch(e) {} };
+      } catch(e) { console.warn("Stripe card mount error:", e); }
+    }, 50);
+    return () => {
+      clearTimeout(timer);
+      if (cardElement) { try { cardElement.destroy(); } catch(e) {} setCardElement(null); }
+    };
   }, [stripeReady, stripeInstance, payMethod]);
 
   const handlePay = async () => {
@@ -1188,13 +1208,7 @@ function CheckoutPage({ pr, file, orderDetails, onBack, onReset }) {
     );
   }
 
-  const Input = ({ label, val, set, ph, type = "text", style: s }) => (
-    <div style={{ marginBottom: 12, ...s }}>
-      <label style={{ fontSize: 13, fontWeight: 600, color: "#555", display: "block", marginBottom: 6 }}>{label}</label>
-      <input type={type} value={val} onChange={e => set(e.target.value)} placeholder={ph}
-        style={{ width: "100%", padding: "12px 16px", borderRadius: 12, border: `1px solid ${T.border}`, fontSize: 14, fontFamily: "inherit", boxSizing: "border-box", outline: "none" }} />
-    </div>
-  );
+  const Input = CheckoutInput;
 
   return (
     <div style={{ maxWidth: 620, margin: "0 auto", padding: "30px 20px" }}>
